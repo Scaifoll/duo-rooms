@@ -1,0 +1,315 @@
+:root {
+    --bg: #f4f0e6;
+    --panel: #fff8e7;
+    --ink: #243238;
+    --accent: #1e6f5c;
+    --accent-2: #d95d39;
+    --grid-border: #7f8f7a;
+    --cell-closed: #c6d3b3;
+    --cell-open: #eef3e0;
+    --checker-dark: #6f4f37;
+    --checker-light: #f4e8cc;
+    --piece-white: #fdfdfd;
+    --piece-black: #222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 15% 10%, #fff8e7, transparent 40%),
+        radial-gradient(circle at 85% 90%, #e8e3d4, transparent 45%),
+        var(--bg);
+}
+
+.app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+}
+
+.header {
+    display: grid;
+    gap: 8px;
+}
+
+.header h1 {
+    margin: 0;
+    color: var(--accent);
+}
+
+.header p {
+    margin: 0;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-controls select {
+    border: 1px solid #9ea88f;
+    border-radius: 8px;
+    padding: 6px;
+    background: #fff;
+}
+
+.connect-panel,
+.game-meta,
+.bonus-panel {
+    background: var(--panel);
+    border: 1px solid #cfba9f;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.connect-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.connect-panel input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #9ea88f;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.game-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.game-meta h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+#score-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+#score-list li {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #f6efde;
+    border: 1px solid #d9c8a8;
+}
+
+#score-list li.me {
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+#score-list li.winner {
+    border-color: #b58824;
+    background: #fff5d2;
+}
+
+.board-wrap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.board {
+    display: grid;
+    width: max-content;
+    border-radius: 8px;
+    border: 2px solid #5c6858;
+}
+
+.board.minesweeper {
+    grid-template-columns: repeat(12, 38px);
+    grid-template-rows: repeat(12, 38px);
+    gap: 2px;
+    background: var(--grid-border);
+    padding: 2px;
+}
+
+.board.checkers {
+    grid-template-columns: repeat(8, 58px);
+    grid-template-rows: repeat(8, 58px);
+    gap: 0;
+    background: #3f2e21;
+    padding: 0;
+}
+
+.cell {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 17px;
+    user-select: none;
+}
+
+.mines-cell {
+    width: 38px;
+    height: 38px;
+}
+
+.cell.closed {
+    background: var(--cell-closed);
+}
+
+.cell.opened {
+    background: var(--cell-open);
+}
+
+.cell.mine {
+    background: #c64a31;
+    color: #fff;
+}
+
+.cell.exploded {
+    outline: 2px solid #5a0000;
+}
+
+.cell.bonus {
+    background: #f4c95d;
+    color: #5e4300;
+}
+
+.cell.flag-self {
+    color: #b63b2e;
+}
+
+.cell.flag-opponent {
+    color: #245ca3;
+}
+
+.cell.removable {
+    outline: 2px solid var(--accent-2);
+}
+
+.checker-cell {
+    width: 58px;
+    height: 58px;
+    border-radius: 0;
+}
+
+.checker-cell.light {
+    background: var(--checker-light);
+}
+
+.checker-cell.dark {
+    background: var(--checker-dark);
+}
+
+.checker-cell.selected {
+    outline: 3px solid #f9d65b;
+    outline-offset: -3px;
+}
+
+.checker-piece {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.checker-piece.white {
+    background: var(--piece-white);
+    color: #333;
+}
+
+.checker-piece.black {
+    background: var(--piece-black);
+    color: #f9f9f9;
+}
+
+.checker-piece.king::after {
+    content: "K";
+}
+
+.n1 { color: #2856a8; }
+.n2 { color: #2f7b34; }
+.n3 { color: #a33a2a; }
+.n4 { color: #4b358e; }
+.n5 { color: #6d2d24; }
+.n6 { color: #2b7472; }
+.n7 { color: #222; }
+.n8 { color: #6a6a6a; }
+
+.hidden {
+    display: none;
+}
+
+.bonus-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#bonus-remove {
+    background: var(--accent-2);
+}
+
+@media (max-width: 760px) {
+    .game-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .board.minesweeper {
+        grid-template-columns: repeat(12, 30px);
+        grid-template-rows: repeat(12, 30px);
+    }
+
+    .mines-cell {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .board.checkers {
+        grid-template-columns: repeat(8, 42px);
+        grid-template-rows: repeat(8, 42px);
+    }
+
+    .checker-cell {
+        width: 42px;
+        height: 42px;
+    }
+
+    .checker-piece {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+}

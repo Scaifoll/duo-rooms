@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Игры на двоих: Сапёр и Шашки</title>
+    <link rel="stylesheet" href="/client/style.css" />
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <h1>Игры на двоих</h1>
+            <div class="header-controls">
+                <label for="game-select">Игра</label>
+                <select id="game-select">
+                    <option value="checkers">Шашки</option>
+                    <option value="minesweeper">Сапёр</option>
+                </select>
+            </div>
+            <p id="status-line">Выберите игру и подключитесь к серверу.</p>
+        </header>
+
+        <section class="connect-panel">
+            <label for="name-input">Имя игрока</label>
+            <input id="name-input" type="text" maxlength="24" placeholder="Player" />
+            <button id="connect-btn">Подключиться</button>
+        </section>
+
+        <section class="game-meta">
+            <div>
+                <h2>Игроки</h2>
+                <ul id="score-list"></ul>
+            </div>
+            <div>
+                <h2>Партия</h2>
+                <p id="turn-line">Ход: -</p>
+                <p id="game-line">Статус: ожидание подключения</p>
+            </div>
+        </section>
+
+        <section class="board-wrap">
+            <div id="board" class="board"></div>
+        </section>
+
+        <section id="bonus-panel" class="bonus-panel hidden">
+            <h2>Бонусная клетка</h2>
+            <p>Выберите эффект бонуса:</p>
+            <div class="bonus-actions">
+                <button id="bonus-extra">Дополнительный ход</button>
+                <button id="bonus-remove">Убрать флаг соперника</button>
+            </div>
+            <p id="bonus-hint"></p>
+        </section>
+    </main>
+
+    <script src="/client/script.js"></script>
+</body>
+</html>
